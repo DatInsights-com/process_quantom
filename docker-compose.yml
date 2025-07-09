@@ -1,0 +1,4 @@
+services:
+  process_quantom:
+    build: .
+    image: process_quantom
