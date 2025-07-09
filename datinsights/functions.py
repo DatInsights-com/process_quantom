@@ -312,6 +312,20 @@ def extract_region_properties(
             ),
             spacing=(pixel_size, pixel_size),
         )
+        coordinates = list(
+            map(
+                list,
+                zip(
+                    obj_props["centroid_weighted-0"],
+                    obj_props["centroid_weighted-1"],
+                ),
+            )
+        )
+        neighbors = skl.neighbors.NearestNeighbors(n_neighbors=6).fit(coordinates)
+        distance_neighbors, _ = neighbors.kneighbors(coordinates)
+        obj_props["mean_distance_5_neighbors"] = [
+            np.mean(neighbor[1:]) for neighbor in distance_neighbors
+        ]
         obj_props_dilated = ski.measure.regionprops_table(
             masks_dilated[k],
             images_bandpass[k],
@@ -592,7 +606,7 @@ def plot_data_summary(objects, directory):
     sns.stripplot(
         objects,
         x="image_number",
-        y="equivalent_diameter_area",
+        y="axis_minor_length",
         alpha=0.5,
         ax=axes[0, 2],
         hue="flag_ring",
@@ -658,7 +672,7 @@ def plot_data_summary(objects, directory):
     sns.stripplot(
         objects,
         x="image_number",
-        y="logos_size",
+        y="orientation",
         alpha=0.5,
         ax=axes[2, 2],
         hue="flag_ring",
@@ -666,7 +680,7 @@ def plot_data_summary(objects, directory):
     sns.stripplot(
         objects,
         x="image_number",
-        y="logos_roundness",
+        y="mean_distance_5_neighbors",
         alpha=0.5,
         ax=axes[2, 3],
         hue="flag_ring",
@@ -687,8 +701,8 @@ def plot_data_summary(objects, directory):
             "intensity_total",
             "intensity_cv",
             "solidity",
-            "logos_size",
-            "logos_roundness",
+            "orientation",
+            "mean_distance_5_neighbors",
         ],
         hue="flag_ring",
         diag_kind="kde",
@@ -711,49 +725,118 @@ def plot_image_properties_summary(metadata, directory):
     fig.set_figheight(25)
     fig.set_figwidth(25)
     fig.suptitle(metadata[0]["Experiment"])
-    sns.scatterplot(data, x="ImageNumber", y="Entropy", ax=axes[0, 0], hue="Outlier")
-    sns.scatterplot(data, x="ImageNumber", y="Blur", ax=axes[0, 1], hue="Outlier")
     sns.scatterplot(
-        data, x="ImageNumber", y="objects_detected", ax=axes[0, 2], hue="Outlier"
+        data, x="ImageNumber", y="Entropy", ax=axes[0, 0], hue="Outlier", alpha=0.5
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="Counted cell number", ax=axes[0, 3], hue="Outlier"
+        data, x="ImageNumber", y="Blur", ax=axes[0, 1], hue="Outlier", alpha=0.5
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="low_pass_mean", ax=axes[1, 0], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="objects_detected",
+        ax=axes[0, 2],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="low_pass_std", ax=axes[1, 1], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="Counted cell number",
+        ax=axes[0, 3],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="low_pass_skew", ax=axes[1, 2], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="low_pass_mean",
+        ax=axes[1, 0],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="low_pass_kurtosis", ax=axes[1, 3], hue="Outlier"
+        data, x="ImageNumber", y="low_pass_std", ax=axes[1, 1], hue="Outlier", alpha=0.5
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="high_pass_mean", ax=axes[2, 0], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="low_pass_skew",
+        ax=axes[1, 2],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="high_pass_std", ax=axes[2, 1], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="low_pass_kurtosis",
+        ax=axes[1, 3],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="high_pass_skew", ax=axes[2, 2], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="high_pass_mean",
+        ax=axes[2, 0],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="high_pass_kurtosis", ax=axes[2, 3], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="high_pass_std",
+        ax=axes[2, 1],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="band_pass_mean", ax=axes[3, 0], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="high_pass_skew",
+        ax=axes[2, 2],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="band_pass_std", ax=axes[3, 1], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="high_pass_kurtosis",
+        ax=axes[2, 3],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="band_pass_skew", ax=axes[3, 2], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="band_pass_mean",
+        ax=axes[3, 0],
+        hue="Outlier",
+        alpha=0.5,
     )
     sns.scatterplot(
-        data, x="ImageNumber", y="band_pass_kurtosis", ax=axes[3, 3], hue="Outlier"
+        data,
+        x="ImageNumber",
+        y="band_pass_std",
+        ax=axes[3, 1],
+        hue="Outlier",
+        alpha=0.5,
+    )
+    sns.scatterplot(
+        data,
+        x="ImageNumber",
+        y="band_pass_skew",
+        ax=axes[3, 2],
+        hue="Outlier",
+        alpha=0.5,
+    )
+    sns.scatterplot(
+        data,
+        x="ImageNumber",
+        y="band_pass_kurtosis",
+        ax=axes[3, 3],
+        hue="Outlier",
+        alpha=0.5,
     )
     for ax in axes.reshape(-1):
         ax.set_xticks(range(1, 11))
@@ -777,10 +860,9 @@ def plot_image_properties_summary(metadata, directory):
 # 10. save summary plots for diagnosing potential issues
 def full_analysis(directory):
     data_directory = "DatInsights_" + datetime.now().strftime("%Y%m%d_%H%M%S")
-    # print('Read directory metadata file: ' +
-    #       os.path.join(directory, os.path.split(directory)[1] + '.csv'))
+    file_name = os.path.split(directory)[1]
     metadata_directory, data_logos_detection, _ = read_logos_metadata(
-        os.path.join(directory, os.path.split(directory)[1] + ".csv")
+        os.path.join(directory, file_name + ".csv")
     )
     print("Processing images in: " + directory)
     images, metadata = read_images(directory, "_RAW.tif")
@@ -820,22 +902,16 @@ def full_analysis(directory):
     data_objects = flag_border(data_objects, masks_adjusted, metadata)
     print(
         "Write data in: "
-        + os.path.join(
-            directory, data_directory, os.path.split(directory)[1] + "_data.csv"
-        )
+        + os.path.join(directory, data_directory, file_name + "_data.csv")
     )
     if not (os.path.exists(os.path.join(directory, data_directory))):
         os.makedirs(os.path.join(directory, data_directory))
     pd.DataFrame(data_objects).to_csv(
-        os.path.join(
-            directory, data_directory, os.path.split(directory)[1] + "_data.csv"
-        ),
+        os.path.join(directory, data_directory, file_name + "_data.csv"),
         index_label="index",
     )
     pd.DataFrame(metadata).to_csv(
-        os.path.join(
-            directory, data_directory, os.path.split(directory)[1] + "_metadata.csv"
-        ),
+        os.path.join(directory, data_directory, file_name + "_metadata.csv"),
         index_label="index",
     )
     # print('Writing images and masks.')
