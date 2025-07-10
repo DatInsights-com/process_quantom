@@ -1,11 +1,11 @@
-FROM python:3.13-slim as builder
+FROM python:3.12-slim AS builder
 WORKDIR /usr/src/app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-FROM python:3.13-slim
+FROM python:3.12-slim
 WORKDIR /usr/src/app
-COPY --from=builder /usr/local/lib/python3.13/site-packages /usr/local/lib/python3.13/site-packages
+COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY . .
 
 ENV PIP_DEFAULT_TIMEOUT=100 \

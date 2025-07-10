@@ -2,3 +2,5 @@ services:
   process_quantom:
     build: .
     image: process_quantom
+    volumes:
+      - "./data:/data"
