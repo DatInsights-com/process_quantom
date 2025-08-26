@@ -321,11 +321,15 @@ def extract_region_properties(
                 ),
             )
         )
-        neighbors = skl.neighbors.NearestNeighbors(n_neighbors=6).fit(coordinates)
-        distance_neighbors, _ = neighbors.kneighbors(coordinates)
-        obj_props["mean_distance_5_neighbors"] = [
-            np.mean(neighbor[1:]) for neighbor in distance_neighbors
-        ]
+        if len(coordinates) > 5:
+            neighbors = skl.neighbors.NearestNeighbors(n_neighbors=6).fit(coordinates)
+            distance_neighbors, _ = neighbors.kneighbors(coordinates)
+            obj_props["mean_distance_5_neighbors"] = [
+                np.mean(neighbor[1:]) for neighbor in distance_neighbors
+            ]
+        else:
+            obj_props["mean_distance_5_neighbors"] = [np.nan] * len(coordinates)
+
         obj_props_dilated = ski.measure.regionprops_table(
             masks_dilated[k],
             images_bandpass[k],
