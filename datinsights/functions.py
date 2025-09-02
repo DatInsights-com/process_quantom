@@ -176,21 +176,12 @@ def threshold_background(image_collection, metadata, sigma=6):
     data = np.empty((len(metadata), len(keys)))
     for i in range(len(metadata)):
         data[i, :] = np.asarray([metadata[i].get(key) for key in keys])
-    # loo = skl.model_selection.LeaveOneOut()
-    # loo.get_n_splits(data)
-    # for i, (train_index, test_index) in enumerate(loo.split(data)):
-    #     mean, cov = sci.stats.multivariate_normal.fit(data[train_index, :])
-    #     y = data[test_index, :][0] - mean
-    #     r2 = np.dot(np.dot(y, np.linalg.inv(cov)), y.T)
-    #     print(test_index[0], r2, sci.stats.chi2.logsf(r2, len(y)))
-    #     metadata[test_index[0]]["Outlier"] = np.isneginf(
-    #                                               sci.stats.chi2.logsf(r2, len(y))
-    #                                                      )
     mean, cov = sci.stats.multivariate_normal.fit(data)
     for i, data_test in enumerate(data):
         y = data_test - mean
         r2 = np.dot(np.dot(y, np.linalg.inv(cov)), y.T)
-        metadata[i]["Outlier"] = sci.stats.chi2.logsf(r2, len(y)) < np.log(0.15)
+        if sci.stats.chi2.logsf(r2, len(y)) < np.log(0.15):
+            metadata[i]["Outlier"] = True
     image_selected = [
         image
         for i, image in enumerate(image_collection)
@@ -342,19 +333,19 @@ def extract_region_properties(
         obj_props["intensity_cv"] = np.divide(
             obj_props["intensity_std"], obj_props["intensity_mean"]
         )
-        obj_props["image_number"] = [metadata[k]["ImageNumber"]] * len(
-            obj_props["label"]
-        )
         obj_props["volume_approx"] = (
             (obj_props["axis_major_length"] - obj_props["axis_minor_length"])
-            * np.square(obj_props["axis_minor_length"] / 2)
+            * np.square((obj_props["axis_minor_length"] + 1) / 2)
             * np.pi
-        ) + (4 / 3 * np.pi * np.power(obj_props["axis_minor_length"] / 2, 3))
+        ) + (4 / 3 * np.pi * np.power((obj_props["axis_minor_length"] + 1) / 2, 3))
         obj_props["logos_index"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_x"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_y"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_size"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_roundness"] = [np.nan] * len(obj_props["label"])
+        obj_props["image_number"] = [metadata[k]["ImageNumber"]] * len(
+            obj_props["label"]
+        )
         obj_props["flag_image"] = [metadata[k]["Outlier"]] * len(obj_props["label"])
         for i, l in enumerate(logos_label):
             j = np.where(obj_props["label"] == l)[0]
@@ -367,19 +358,25 @@ def extract_region_properties(
                     logos_detection["roundness"][i]
                 )
             else:
-                for key in obj_props.keys():
-                    obj_props[key] = np.append(obj_props[key], np.nan)
-                obj_props["image_number"][-1] = metadata[k]["ImageNumber"]
-                obj_props["logos_index"][-1] = int(logos_detection["index"][i])
-                obj_props["logos_x"][-1] = int(logos_detection["x"][i])
-                obj_props["logos_y"][-1] = int(logos_detection["y"][i])
-                obj_props["logos_size"][-1] = float(logos_detection["size"][i])
-                obj_props["logos_roundness"][-1] = float(
-                    logos_detection["roundness"][i]
+                obj_props["image_number"].append(metadata[k]["ImageNumber"])
+                obj_props["flag_image"].append(metadata[k]["Outlier"])
+                obj_props["logos_index"].append(int(logos_detection["index"][i]))
+                obj_props["logos_x"].append(int(logos_detection["x"][i]))
+                obj_props["logos_y"].append(int(logos_detection["y"][i]))
+                obj_props["logos_size"].append(float(logos_detection["size"][i]))
+                obj_props["logos_roundness"].append(
+                    float(logos_detection["roundness"][i])
                 )
+                for key in obj_props.keys():
+                    if len(obj_props[key]) < len(obj_props["image_number"]):
+                        if not isinstance(obj_props[key], list):
+                            obj_props[key] = obj_props[key].tolist()
+                        obj_props[key].append(np.nan)
         for key in obj_props.keys():
+            if not isinstance(obj_props[key], list):
+                obj_props[key] = obj_props[key].tolist()
             if key in obj_image:
-                obj_image[key] = np.append(obj_image[key], obj_props[key])
+                obj_image[key].extend(obj_props[key])
             else:
                 obj_image[key] = obj_props[key]
         metadata[k]["objects_detected"] = len(obj_props["label"])
@@ -449,7 +446,7 @@ def detect_oof_rings(images, masks, radii=(23, 16, 10, 5, 2), threshold=0.35):
         for c in centers:
             circy, circx = ski.draw.disk((c[0], c[1]), radii[0], shape=images[k].shape)
             lab = masks[k][circy, circx]
-            labels.extend(np.unique(lab[np.nonzero(lab)]).tolist())
+            labels = list(set(labels + list(np.ndarray.flatten(lab[np.nonzero(lab)]))))
             coords.append([c[0], c[1], radii[0]])
         labels_ring.append(labels)
         rings_coordinates.append(coords)
@@ -463,7 +460,6 @@ def detect_oof_rings(images, masks, radii=(23, 16, 10, 5, 2), threshold=0.35):
 # returns the full dataframe with updated flags
 def flag_oof_rings(data, label_rings, metadata):
     data["flag_ring"] = [False] * len(data["label"])
-    median = np.median(data["intensity_mean"])
     for k in range(len(label_rings)):
         if label_rings[k]:
             image_number = metadata[k]["ImageNumber"]
@@ -471,11 +467,10 @@ def flag_oof_rings(data, label_rings, metadata):
             n = set(
                 [i for i, x in enumerate(data["image_number"]) if x == image_number]
             )
-            m = set([i for i, x in enumerate(data["intensity_mean"]) if x < median])
-            for idx in list(lab & n & m):
+            for idx in list(lab & n):
                 data["flag_ring"][idx] = True
     data["flag_ring"] = [
-        a or b for a, b in zip(data["flag_ring"], data["euler_number"] < 1)
+        a or b for a, b in zip(data["flag_ring"], [x < 1 for x in data["euler_number"]])
     ]
     return data
 
