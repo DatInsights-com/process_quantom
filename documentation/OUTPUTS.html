@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>Data output documentation</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link href="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.css" rel="stylesheet" type="text/css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="data-output-documentation">Data output documentation</h1>
+<p>The analsyis of the images produces a <strong>[name of experiment]_data.csv</strong> file containing the following parameters extracted for each object.</p>
+<h2 id="morphology">Morphology</h2>
+<p><strong>area</strong><br>
+Area of the detected object in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mu m^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> (number of pixels x pixel area). The boundary of an object is defined by the pixels that have an intensity more or equal to the maximum intensity.</p>
+<p><strong>axis_major_length</strong><br>
+Length in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\mu m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">m</span></span></span></span> of the major axis of the ellipse that has the same normalized second central moments as the object. A single pixel has zero length.</p>
+<p><strong>axis_minor_length</strong><br>
+Length in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\mu m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">m</span></span></span></span> of the minor axis of the ellipse that has the same normalized second central moments as the object. A single pixel has zero length.</p>
+<p><strong>eccentricity</strong><br>
+Eccentricity of the ellipse that has the same second moments as the object. The eccentricity is the ratio of the distance between the foci of the ellipse and its major axis length. The value is between 0 and 1. 0 corresponds to a circle, 1 to a straight segment.</p>
+<p><strong>equivalent_diameter_area</strong><br>
+Diameter in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\mu m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">m</span></span></span></span> of an hypothetical circle with the same area as the object.</p>
+<p><strong>solidity</strong><br>
+Proportion of the pixels in the convex hull that are also in the objecy. The solidity is calculated as actual area / area of the convex hull. Between 0 and 1.</p>
+<p><strong>perimeter</strong><br>
+Distance in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\mu m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">m</span></span></span></span> around the boundary of the object.</p>
+<p><strong>num_pixels</strong><br>
+Total number of pixels covered by the object.</p>
+<p><strong>euler_number</strong><br>
+For a single object, the Euler number is 1 minus the number of holes in the object.</p>
+<p><strong>volume_approx</strong><br>
+The volume in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><msup><mi>m</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\mu m^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span> of the object is calculated assuming that its shape is a pefect cylinder with a half-sphere at the each extremity. Therefore, the calculation is only an approximation that will be innacurate for objects with more complex shapes. The calculation is: ((axis_major_length - axis_minor_length)
+*((axis_minor_length + 1) / 2)<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>
+* <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span>) + (4 / 3 * <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>π</mi></mrow><annotation encoding="application/x-tex">\pi</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span></span></span></span> ((axis_minor_length + 1) / 2)<span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow></mrow><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">^3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span>). One is added to axis_minor_length to compensate for the fact that single pixel have axis length zero.</p>
+<h2 id="fluorescence-signal">Fluorescence signal</h2>
+<p><strong>intensity_max</strong><br>
+Value of the pixel with the greatest intensity in the object minus the average intensity of the background.</p>
+<p><strong>intensity_mean</strong><br>
+Average of the values of all the pixels in the object minus the average intensity of the background.</p>
+<p><strong>intensity_min</strong><br>
+Value of the pixel with the lowest intensity in the object minus the average intensity of the background.</p>
+<p><strong>intensity_std</strong><br>
+Standard deviation of the values of the pixels (minus background) in the object.</p>
+<p><strong>intensity_total</strong><br>
+Sum of the values of all the pixels (minus background) in the object including the surrounding area to capture signal spread.</p>
+<p><strong>intensity_cv</strong><br>
+Coefficient of variation of the values of the pixels in the object (intensity_std / intensity_mean).</p>
+<h2 id="position">Position</h2>
+<p><strong>centroid_weighted-0</strong><br>
+X coordinate in pixel of the center of mass of the object relative to the image.</p>
+<p><strong>centroid_weighted-1</strong><br>
+Y coordinate in pixel of the center of mass of the object relative to the image.</p>
+<p><strong>orientation</strong><br>
+Angle between the x-axis and the major axis of the ellipse that has the same second-moments as the object. The value is in degrees, ranging from -90 degrees to 90 degrees.</p>
+<p><strong>mean_distance_5_neighbors</strong><br>
+The average distance in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">\mu m</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord mathnormal">m</span></span></span></span> of the 5 closet neighbors of the object. NA if there are less than 5 neighbors.</p>
+<h2 id="flags">Flags</h2>
+<p><strong>flag_image</strong><br>
+TRUE if the image containing the object has been flagged as an outlier. Examination of the image is recommended to identify artifacts.</p>
+<p><strong>flag_ring</strong><br>
+TRUE if the object overlaps with a detected out of focus object. Examination of the object is recommended.</p>
+<p><strong>flag_saturated</strong><br>
+TRUE is at least the values of two pixels are saturated. The calculations of the intensity statistics may be innacurate.</p>
+<p><strong>flag_border</strong><br>
+TRUE if the object overlaps with the border of the image. The object may be truncated and the calculations of morphology and intensity may be innacurate.</p>
+<h2 id="metadata">Metadata</h2>
+<p><strong>label</strong><br>
+Unique arbritrary identifier of the object in an image.</p>
+<p><strong>image_number</strong><br>
+Number of the corresponding image in the experimental series.</p>
+<p><strong>experiment</strong><br>
+Name of the experiment.</p>
+<p><strong>date_time</strong><br>
+Date and time at which the experiment was recorded.</p>
+<p><strong>LED level</strong><br>
+Level of the LED light exposure set in the QUANTOM reader.</p>
+<h2 id="logos-analysis">LOGOS analysis</h2>
+<p><strong>logos_index</strong><br>
+Unique arbritrary identifier of the object in an image.</p>
+<p><strong>logos_x</strong><br>
+X coordinate in pixel of the center of mass of the object relative to the image.</p>
+<p><strong>logos_y</strong><br>
+Y coordinate in pixel of the center of mass of the object relative to the image.</p>
+<p><strong>logos_size</strong><br>
+Area of the detected object in <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><msup><mi>m</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mu m^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0085em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord"><span class="mord mathnormal">m</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> (number of pixels x pixel area).</p>
+<p><strong>logos_roundness</strong><br>
+It is likely calculated as 1 minus eccentricity.</p>
+
+            <script async src="https://cdn.jsdelivr.net/npm/katex-copytex@latest/dist/katex-copytex.min.js"></script>
+            
+        </body>
+        </html>
