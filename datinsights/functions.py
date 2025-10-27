@@ -858,11 +858,22 @@ def plot_image_properties_summary(metadata, directory):
 # 9. save dataframe in a .csv file
 # 10. save summary plots for diagnosing potential issues
 def full_analysis(directory):
-    data_directory = "DatInsights_" + datetime.now().strftime("%Y%m%d_%H%M%S")
     file_name = os.path.split(directory)[1]
+    data_directory = (
+        directory + "_DatInsights_" + datetime.now().strftime("%Y%m%d_%H%M%S")
+    )
     metadata_directory, data_logos_detection, _ = read_logos_metadata(
         os.path.join(directory, file_name + ".csv")
     )
+
+    assert metadata_directory["Name"] == file_name, (
+        "The directory name '"
+        + file_name
+        + "' does not match the experiment name '"
+        + metadata_directory["Name"]
+        + "' in the metadata file."
+    )
+
     print("Processing images in: " + directory)
     images, metadata = read_images(directory, "_RAW.tif")
     # print('Filtering RAW images with bandpass to flatten the background.')
@@ -899,18 +910,15 @@ def full_analysis(directory):
     )
     # print('Flag objects touching the border.')
     data_objects = flag_border(data_objects, masks_adjusted, metadata)
-    print(
-        "Write data in: "
-        + os.path.join(directory, data_directory, file_name + "_data.csv")
-    )
-    if not (os.path.exists(os.path.join(directory, data_directory))):
-        os.makedirs(os.path.join(directory, data_directory))
+    print("Write data in: " + os.path.join(data_directory, file_name + "_data.csv"))
+    if not (os.path.exists(data_directory)):
+        os.makedirs(data_directory)
     pd.DataFrame(data_objects).to_csv(
-        os.path.join(directory, data_directory, file_name + "_data.csv"),
+        os.path.join(data_directory, file_name + "_data.csv"),
         index_label="index",
     )
     pd.DataFrame(metadata).to_csv(
-        os.path.join(directory, data_directory, file_name + "_metadata.csv"),
+        os.path.join(data_directory, file_name + "_metadata.csv"),
         index_label="index",
     )
     # print('Writing images and masks.')
@@ -920,10 +928,10 @@ def full_analysis(directory):
         masks_adjusted,
         masks_dilated,
         rings_coordinates,
-        os.path.join(directory, data_directory),
+        data_directory,
     )
     # print('Plot summaries.')
-    plot_data_summary(data_objects, os.path.join(directory, data_directory))
-    plot_image_properties_summary(metadata, os.path.join(directory, data_directory))
+    plot_data_summary(data_objects, data_directory)
+    plot_image_properties_summary(metadata, data_directory)
     # print()
     return None
