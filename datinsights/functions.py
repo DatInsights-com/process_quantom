@@ -287,9 +287,7 @@ def extract_region_properties(
                 "label",
                 "area",
                 "axis_major_length",
-                "axis_minor_length",
                 "centroid_weighted",
-                "eccentricity",
                 "equivalent_diameter_area",
                 "intensity_max",
                 "intensity_mean",
@@ -333,11 +331,19 @@ def extract_region_properties(
         obj_props["intensity_cv"] = np.divide(
             obj_props["intensity_std"], obj_props["intensity_mean"]
         )
+        obj_props["axis_minor_length"] = 2 * (
+            obj_props["area"] / (np.pi * obj_props["axis_major_length"] / 2)
+        )
+        obj_props["eccentricity"] = np.sqrt(
+            1
+            - (
+                np.square((obj_props["axis_minor_length"] / 2))
+                / np.square((obj_props["axis_major_length"] / 2))
+            )
+        )
         obj_props["volume_approx"] = (
-            (obj_props["axis_major_length"] - obj_props["axis_minor_length"])
-            * np.square((obj_props["axis_minor_length"] + 1) / 2)
-            * np.pi
-        ) + (4 / 3 * np.pi * np.power((obj_props["axis_minor_length"] + 1) / 2, 3))
+            (4 / 3) * obj_props["area"] * (obj_props["axis_minor_length"] / 2)
+        )
         obj_props["logos_index"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_x"] = [np.nan] * len(obj_props["label"])
         obj_props["logos_y"] = [np.nan] * len(obj_props["label"])
